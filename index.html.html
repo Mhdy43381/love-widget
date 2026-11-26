@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>۲ ماه با تو ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;500;800&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root { --pink:#ff4d8d; --rose:#ffb3c9; --deep:#1a0b1f; }
+  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+  body {
+    font-family:'Vazirmatn',Tahoma,sans-serif;
+    min-height:100vh; display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(circle at 30% 20%,#4a1240 0%,var(--deep) 60%);
+    color:#fff; overflow:hidden; padding:20px;
+  }
+  .bg-heart { position:fixed; bottom:-40px; color:var(--pink); opacity:.5; pointer-events:none;
+    animation:rise linear forwards; }
+  @keyframes rise { to { transform:translateY(-115vh) rotate(25deg); opacity:0; } }
+
+  .card {
+    position:relative; z-index:2; width:100%; max-width:380px; text-align:center;
+    padding:32px 24px; border-radius:28px;
+    background:rgba(255,255,255,.07); backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.15);
+    box-shadow:0 20px 60px rgba(255,77,141,.25);
+    animation:pop .8s cubic-bezier(.2,1.4,.4,1);
+  }
+  @keyframes pop { from { transform:scale(.7); opacity:0; } }
+
+  .names { font-size:15px; color:var(--rose); letter-spacing:1px; }
+  .heart {
+    font-size:90px; margin:14px 0 4px; cursor:pointer; display:inline-block;
+    animation:beat 1.2s infinite; filter:drop-shadow(0 0 20px var(--pink)); user-select:none;
+  }
+  @keyframes beat { 0%,100%{transform:scale(1)} 15%{transform:scale(1.18)} 30%{transform:scale(1)} 45%{transform:scale(1.12)} }
+  h1 { font-size:44px; font-weight:800;
+    background:linear-gradient(90deg,#fff,var(--rose),var(--pink)); -webkit-background-clip:text; color:transparent; }
+  .sub { font-size:14px; opacity:.75; margin-top:4px; }
+
+  .counter { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:24px 0; }
+  .box { background:rgba(255,77,141,.15); border-radius:14px; padding:10px 4px; }
+  .box b { display:block; font-size:22px; font-weight:800; }
+  .box span { font-size:11px; opacity:.7; }
+
+  .note { min-height:56px; font-size:16px; line-height:1.9; font-weight:300; transition:opacity .4s; }
+  .btn {
+    margin-top:20px; border:none; cursor:pointer; font-family:inherit; font-size:15px; font-weight:500;
+    padding:12px 26px; border-radius:50px; color:#fff;
+    background:linear-gradient(90deg,var(--pink),#c53dff); box-shadow:0 8px 24px rgba(255,77,141,.4);
+    transition:transform .15s;
+  }
+  .btn:active { transform:scale(.94); }
+  .burst { position:fixed; pointer-events:none; z-index:5; font-size:22px; animation:fly 1s ease-out forwards; }
+  @keyframes fly { to { transform:translate(var(--x),var(--y)) scale(.3); opacity:0; } }
+  .taps { font-size:12px; opacity:.55; margin-top:12px; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="names" id="names"></div>
+  <div class="heart" id="heart">❤️</div>
+  <h1>۲ ماهگیمون مبارک</h1>
+  <p class="sub" id="since"></p>
+
+  <div class="counter">
+    <div class="box"><b id="d">۰</b><span>روز</span></div>
+    <div class="box"><b id="h">۰</b><span>ساعت</span></div>
+    <div class="box"><b id="m">۰</b><span>دقیقه</span></div>
+    <div class="box"><b id="s">۰</b><span>ثانیه</span></div>
+  </div>
+
+  <p class="note" id="note">روی قلب بزن 💗</p>
+  <button class="btn" id="btn">یه دلیل دیگه که دوستت دارم</button>
+  <div class="taps" id="taps"></div>
+</div>
+
+<script>
+  /* ====== اینجا رو شخصی کن ====== */
+  const ME = "مهدی";
+  const PARTNER = "ستایش";
+  const START = new Date("2026-09-28T00:41:00"); // ۶ مهر ۱۴۰۵، ساعت ۰۰:۴۱
+  const REASONS = [
+    "چون خنده‌ات بهترین صدای دنیاست 😊",
+    "چون با تو حتی روزای معمولی هم قشنگن 🌸",
+    "چون همیشه حالمو خوب می‌کنی 💫",
+    "چون کنارت آرومم 🤍",
+    "چون هر روز بیشتر از دیروز دوستت دارم 💞",
+    "چون تو بهترین اتفاق این دو ماه بودی ✨",
+    "چون نگاهت دنیامو عوض می‌کنه 🌙",
+    "این تازه اول راهه... 💍"
+  ];
+  /* ============================== */
+
+  const fa = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+  const $ = id => document.getElementById(id);
+
+  $("names").textContent = `${ME} 💕 ${PARTNER}`;
+  $("since").textContent = "از " + START.toLocaleDateString("fa-IR", {year:"numeric", month:"long", day:"numeric"}) + " تا همیشه";
+
+  function tick() {
+    let t = Math.max(0, Math.floor((Date.now() - START) / 1000));
+    $("d").textContent = fa(Math.floor(t / 86400));
+    $("h").textContent = fa(Math.floor(t % 86400 / 3600));
+    $("m").textContent = fa(Math.floor(t % 3600 / 60));
+    $("s").textContent = fa(t % 60);
+  }
+  tick(); setInterval(tick, 1000);
+
+  // قلب‌های شناور پس‌زمینه
+  setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "bg-heart";
+    h.textContent = ["❤","💕","💗","💖"][Math.floor(Math.random()*4)];
+    h.style.left = Math.random()*100 + "vw";
+    h.style.fontSize = 12 + Math.random()*22 + "px";
+    h.style.animationDuration = 5 + Math.random()*5 + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 10000);
+  }, 400);
+
+  // انفجار قلب
+  function burst(x, y) {
+    for (let i = 0; i < 14; i++) {
+      const b = document.createElement("div");
+      b.className = "burst";
+      b.textContent = ["💖","💘","💝","✨"][i % 4];
+      b.style.left = x + "px"; b.style.top = y + "px";
+      const a = Math.random() * Math.PI * 2, r = 60 + Math.random()*90;
+      b.style.setProperty("--x", Math.cos(a)*r + "px");
+      b.style.setProperty("--y", Math.sin(a)*r + "px");
+      document.body.appendChild(b);
+      setTimeout(() => b.remove(), 1000);
+    }
+  }
+
+  let i = 0, taps = 0;
+  function nextReason() {
+    const n = $("note");
+    n.style.opacity = 0;
+    setTimeout(() => { n.textContent = REASONS[i++ % REASONS.length]; n.style.opacity = 1; }, 300);
+  }
+
+  const tg = window.Telegram && Telegram.WebApp;
+  if (tg) { tg.ready(); tg.expand(); }
+  const vibrate = () => tg && tg.HapticFeedback && tg.HapticFeedback.impactOccurred("light");
+
+  $("heart").onclick = e => {
+    burst(e.clientX, e.clientY); vibrate();
+    taps++;
+    $("taps").textContent = fa(taps) + " بوس فرستادی 😘";
+    if (taps === 1) nextReason();
+  };
+  $("btn").onclick = e => { burst(e.clientX, e.clientY); vibrate(); nextReason(); };
+</script>
+</body>
+</html>
